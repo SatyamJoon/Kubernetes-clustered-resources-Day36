@@ -1,0 +1,26 @@
+Pod: Smallest deployable unit in kubernetes cluster.
+
+ReplicaSet: It is a type of pod that replace the running pod when running pod is stopped.
+
+Service: It will expose the deployment to the other pods or outside the cluster.
+
+Deployment: It will maintain the exact state of your application.In this we also define replicas so that we 
+do not need to define it again and again.
+
+Secret: Secrets are the confidential information in the source code. It is define in secret.yaml as 64 base encoding.
+
+ConfigMap: It is the non-confidential but sensitive information that needed to be define properly, so we use Config.yaml file for this type of data.
+
+ingress: It is about how the incoming request get the required service.
+
+
+>> kubectl get all -n satyam-ns
+>> kubectl get pods -n satyam-ns
+>> kubectl get nodes -n satyam-ns
+>> kubectl get deployment -n satyam-ns
+>> kubectl top nodes
+>> kubectl apply -f deployment.yaml -n satyam-ns
+>> kubectl get pods -o wide -n satyam-ns
+>> kubectl exec -it satyam-pod -n satyam -- /bin/bash  //get inside the pod container.
+>> kubectl rollout undo deployment deploymentname -n satyam-ns 
+>> kubectl rollout restart deployment deploymentname -n satyam-ns

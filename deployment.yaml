@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: project-name
+  namespace: satyam-ns
+  labels:
+    app: satyam-app
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: satyam-app
+    template:
+      metadata:
+        labels:
+          app: satyam-app
+      spec:
+        containers:
+          - name: project-name
+            image: satyam744/tag:v1
+            ports:
+              - containerPort: 81

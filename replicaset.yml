@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ReplicaSet
+metadata:
+  name: project-name
+  namespace: satyam-ns
+spec:
+  replicas: (this part is optional)
+  selector:
+    matchLabels:
+      app: app-name
+  template:
+    metadata:
+      labels:
+        app:  app-name
+    spec:
+      containers:
+          - name: app-name
+            image:  satyam744/tag:v1
+            ports:
+              - containerPort:  3000
+
+   
